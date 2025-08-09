@@ -1,0 +1,11 @@
+docker build -t pokecsv:latest . 
+
+docker run -d -p 8000:8000 --name pokeapi-container --env-file .env pokeapi:latest
+
+az acr login --name acrpokecsvprod
+
+docker tag pokecsv:latest acrpokecsvprod.azurecr.io/pokecsvapi:latest
+docker tag pokecsv:latest acrpokecsvprod.azurecr.io/pokecsvapi:0.1.1
+
+docker push acrpokecsvprod.azurecr.io/pokecsvapi:latest
+docker push acrpokecsvprod.azurecr.io/pokecsvapi:0.1.1
