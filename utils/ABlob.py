@@ -25,6 +25,16 @@ class ABlob:
         )
         return sas_token
     
+    def delete_blob(self, id: int):
+        blob_name = f"poke_report_{id}.csv"
+        self.container_client.delete_blob(blob_name)
+        return True
+    
+    def blob_exists(self, id: int):
+        blob_name = f"poke_report_{id}.csv"
+        blob_client = self.container_client.get_blob_client(blob_name)
+        return blob_client.exists()
+    
     
 if __name__ == "__main__":
     blob = ABlob()
