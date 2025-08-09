@@ -26,3 +26,8 @@ class PokemonRequest(BaseModel):
         description="Estado de la peticion",
         pattern="^(sent|completed|failed|inprogress)$"
     )
+    
+    sample_size: Optional[int] = Field(
+        default=None,
+        description="Tamaño de la muestra"
+    )
