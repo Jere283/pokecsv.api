@@ -96,6 +96,7 @@ async def get_all_request() -> dict:
             , r.url 
             , r.created 
             , r.updated
+            , r.sample_size
         from pokequeue.requests r 
         inner join pokequeue.status s 
         on r.id_status = s.id 
